@@ -1,0 +1,99 @@
+{
+  "name": "arklight-vscode",
+  "displayName": "ARKlight Language Support",
+  "description": "Component autocomplete, hover docs, and typo-tolerant \"did you mean\" diagnostics for ARKlight (the Python-first static-site compiler) — powered by arklight's own built-in `search --serve` IDE endpoint.",
+  "version": "0.1.0",
+  "publisher": "arklight-ecosystem",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ARKlight-Ecosystem/arklight-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ARKlight-Ecosystem/arklight-vscode/issues"
+  },
+  "homepage": "https://github.com/ARKlight-Ecosystem/arklight-vscode#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "arklight",
+    "ARKlight",
+    "static site generator",
+    "static site compiler",
+    "python compiler",
+    "compiler framework",
+    "autocomplete",
+    "intellisense",
+    "language server",
+    "component schema",
+    "hover docs"
+  ],
+  "galleryBanner": {
+    "color": "#1b1f24",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "workspaceContains:**/site.py",
+    "workspaceContains:**/pyproject.toml",
+    "onCommand:arklight.restartServer",
+    "onCommand:arklight.searchComponent"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "arklight.restartServer",
+        "title": "ARKlight: Restart Search Server",
+        "category": "ARKlight"
+      },
+      {
+        "command": "arklight.searchComponent",
+        "title": "ARKlight: Search Component / Vocabulary…",
+        "category": "ARKlight"
+      }
+    ],
+    "configuration": {
+      "title": "ARKlight",
+      "properties": {
+        "arklight.executablePath": {
+          "type": "string",
+          "default": "arklight",
+          "markdownDescription": "Path to the `arklight` executable used to launch `arklight search --serve`. Defaults to whatever `arklight` resolves to on PATH (the active Python environment's install)."
+        },
+        "arklight.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable ARKlight component autocomplete, hover, and diagnostics."
+        },
+        "arklight.near": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Optional component/vocabulary name to bias ranking toward via `--near` (personalized PageRank seed). Leave empty to rank with no structural bias. Must name a symbol ARKlight's own usage graph has actually seen used in this project's examples/tests, or lookups using it will report an error — see the extension's status bar item for the current state."
+        },
+        "arklight.suggestionLimit": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "markdownDescription": "Max number of completion/diagnostic suggestions requested per lookup (forwarded as `limit` in the `search` op). Keep this at 1 or above — ARKlight's engine does not reject a 0-or-negative value itself, it is simply treated as a Python slice, so a negative number here would silently return far more results than intended."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
