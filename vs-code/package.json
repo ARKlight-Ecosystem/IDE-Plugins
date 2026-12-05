@@ -8,12 +8,12 @@
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ARKlight-Ecosystem/arklight-vscode"
+    "url": "https://github.com/ARKlight-Ecosystem/IDE-Plugins/vs-code"
   },
   "bugs": {
-    "url": "https://github.com/ARKlight-Ecosystem/arklight-vscode/issues"
+    "url": "https://github.com/ARKlight-Ecosystem/IDE-Plugins/issues"
   },
-  "homepage": "https://github.com/ARKlight-Ecosystem/arklight-vscode#readme",
+  "homepage": "https://github.com/ARKlight-Ecosystem/IDE-Plugins/vs-code#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -25,6 +25,8 @@
   "keywords": [
     "arklight",
     "ARKlight",
+    "ARKlight Python",
+    "arklight python",
     "static site generator",
     "static site compiler",
     "python compiler",
