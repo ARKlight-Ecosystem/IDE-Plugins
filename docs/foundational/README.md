@@ -6,38 +6,31 @@ this repo — the editor-tooling equivalent of
 scoped to how an editor talks to `arklight search --serve` rather than to
 the compiler itself.
 
-## What belongs here (not written up as its own page yet)
+## Pages
 
-- **The protocol.** One bare JSON object per line over stdio, two
-  operations — `search` and `accept` — no RPC envelope. Explicitly **not**
-  Language Server Protocol (no `Content-Length` framing, no JSON-RPC 2.0
-  envelope), which matters most for a future LSP-based editor (see
-  [`../../zed/README.md`](../../zed/README.md), which would need a shim
-  precisely because of this).
-- **Why a custom protocol instead of LSP.** `arklight search --serve` was
-  built to match an existing, working CLI surface
-  (`arklight/search/endpoint.py`, `arklight/search/ranking.py`'s
-  `RankedResult`) rather than to speak a general-purpose spec — the
-  trade-off being a much smaller surface to implement per editor, at the
-  cost of not getting LSP's existing client ecosystem for free.
-- **The license-gate handshake.** A from-source ARKlight build refuses to
-  start `--serve` non-interactively until its license is accepted, and
-  deliberately won't fall back to prompting on stdin (reserved for the JSON
-  protocol). Every editor integration needs to detect that specific failure
-  message and hand the person a real terminal, the way the VS Code build's
-  "Open Terminal" button does.
-- **Usage-aware ranking.** Why `accept` exists at all: it's what lets
-  ARKlight's own scorer bias later lookups in the same session toward
-  what was actually picked, rather than only ever using static lexical
-  signals.
+- **[`PROTOCOL.md`](PROTOCOL.md)** — the wire format itself: request and
+  response shapes for `search` and `accept`, extracted from the only
+  working implementation. Start here if you're porting to a new editor.
+- **[`WHY-NOT-LSP.md`](WHY-NOT-LSP.md)** — why this is a custom
+  JSON-over-stdio protocol instead of real Language Server Protocol, what
+  that trade-off buys ARKlight, and what it costs every editor integration
+  (most acutely one built around LSP natively — see
+  [`../../zed/README.md`](../../zed/README.md)).
+- **[`LICENSE-GATE.md`](LICENSE-GATE.md)** — the one startup failure every
+  integration has to detect and handle specially: a from-source ARKlight
+  install refusing to start `--serve` non-interactively until its license
+  is accepted.
+- **[`USAGE-RANKING.md`](USAGE-RANKING.md)** — what calling `accept`
+  actually buys a client (session-scoped re-ranking toward what was
+  chosen), and why it's worth wiring up rather than treated as optional
+  telemetry.
 
-## Where this actually lives today
+## Where the ground truth lives
 
-All of the above is currently documented as prose in
-[`../../vs-code/README.md`](../../vs-code/README.md) (see **Why this
-exists** and **Architecture note**) and encoded as working code in
-[`../../vs-code/src/arklightClient.ts`](../../vs-code/src/arklightClient.ts).
-Extracting it into standalone pages here — so a JetBrains, Neovim, Sublime,
-or Zed contributor doesn't have to reverse-engineer the protocol out of a
-TypeScript client — is open work; see
-[the top-level README's contributing section](../../README.md#contributing-an-editor-integration).
+All four pages above are extracted from, and should stay consistent with,
+the only working implementation:
+[`../../vs-code/src/arklightClient.ts`](../../vs-code/src/arklightClient.ts)
+(protocol + startup/license handling) and
+[`../../vs-code/src/extension.ts`](../../vs-code/src/extension.ts) (the
+license-gate UI flow). If code and docs ever disagree, the code is right —
+open an issue rather than trusting this page.
