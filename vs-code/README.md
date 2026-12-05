@@ -1,13 +1,34 @@
+<table width="100%">
+<tr>
+<td width="140" valign="middle" align="center">
+
+<img src="https://raw.githubusercontent.com/ARKlight-Ecosystem/ARKlight/main/ARKlight-logo.png" alt="Rei">
+
+</td>
+<td valign="middle">
+<div align="center">
+
 # ARKlight Language Support for VS Code
 
-Component autocomplete, hover docs, and typo-tolerant "did you mean"
-lookups for [ARKlight](https://github.com/ARKlight-Ecosystem/ARKlight) —
-reusing ARKlight's **own built-in IDE endpoint** rather than reimplementing
-search/ranking from scratch.
+**Component autocomplete, hover docs, and typo-tolerant "did you mean" lookups for ARKlight — reusing ARKlight's own built-in IDE endpoint rather than reimplementing search/ranking from scratch.**
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/ARKlight-Ecosystem/IDE-Plugins/publish-vscode.yml?branch=main&style=flat-square&label=build&logo=githubactions&logoColor=white)](https://github.com/ARKlight-Ecosystem/IDE-Plugins/actions/workflows/publish-vscode.yml)
+[![Marketplace](https://img.shields.io/badge/marketplace-not%20yet%20published-lightgrey?style=flat-square&logo=visualstudiocode&logoColor=white)](#publishing)
+[![VS Code Engine](https://img.shields.io/badge/vscode-%5E1.85.0-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)](package.json)
+
+</div>
+</td>
+</tr>
+</table>
 
 > **Status:** reference implementation, built and manually verified against
 > `arklight` `0.70.2` (`main`). Not yet published to the Marketplace — see
 > [Publishing](#publishing) below.
+>
+> Looking for another editor? See the [ARKlight IDE Plugins](../README.md)
+> index — VS Code is the reference build; JetBrains, Neovim, Sublime Text,
+> and Zed are planned.
 
 ## Why this exists
 
