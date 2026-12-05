@@ -4,7 +4,7 @@
   "description": "Component autocomplete, hover docs, and typo-tolerant \"did you mean\" diagnostics for ARKlight (the Python-first static-site compiler) — powered by arklight's own built-in `search --serve` IDE endpoint.",
   "version": "0.1.0",
   "publisher": "arklight-ecosystem",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
