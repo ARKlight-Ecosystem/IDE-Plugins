@@ -1,0 +1,88 @@
+# Maintained by: ARKlight Ecosystem Contributors
+#
+# Packages and publishes the ARKlight VS Code extension (vs-code/) to the
+# Visual Studio Marketplace and to Open VSX.
+#
+# One-time manual setup required before this workflow can succeed (neither
+# step can be done from inside a workflow file):
+#   1. Marketplace (OIDC / Trusted Publishing): on the Marketplace management
+#      page (marketplace.visualstudio.com/manage) for the "arklight-ecosystem"
+#      publisher, add a Trusted Publishing policy that allows this repo +
+#      this workflow file to publish via OIDC. This replaces the old
+#      long-lived Personal Access Token flow, which Azure DevOps retired
+#      on December 1, 2026.
+#   2. Open VSX: create an access token at open-vsx.org under the
+#      "arklight-ecosystem" namespace, and add it as a repository secret
+#      named OVSX_PAT (Settings -> Secrets and variables -> Actions).
+#
+# Also fix, before the first real publish:
+#   - vs-code/package.json's "publisher" field (currently a placeholder)
+#   - vs-code/package.json's "repository"/"bugs"/"homepage" URLs (currently
+#     point at a repo that does not exist)
+
+name: Publish VS Code Extension
+
+on:
+  push:
+    tags:
+      - "vscode-v*.*.*"
+  workflow_dispatch:
+    inputs:
+      pre-release:
+        description: "Publish as a pre-release version"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # required for `vsce publish --oidc` (Trusted Publishing)
+
+defaults:
+  run:
+    working-directory: vs-code
+
+jobs:
+  publish:
+    name: Package and publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: vs-code/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile
+        run: npm run compile
+
+      - name: Install publishing CLIs
+        run: npm install -g @vscode/vsce ovsx
+
+      - name: Package .vsix
+        run: vsce package --out arklight-vscode.vsix
+
+      - name: Upload .vsix as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arklight-vscode-vsix
+          path: vs-code/arklight-vscode.vsix
+
+      - name: Publish to VS Code Marketplace
+        run: |
+          if [ "${{ inputs.pre-release }}" = "true" ]; then
+            vsce publish --oidc --pre-release --packagePath arklight-vscode.vsix
+          else
+            vsce publish --oidc --packagePath arklight-vscode.vsix
+          fi
+
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: ovsx publish arklight-vscode.vsix -p "$OVSX_PAT"
