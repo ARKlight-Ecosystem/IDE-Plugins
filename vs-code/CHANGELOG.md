@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1 - logo update after initial testing
+- `images/icon.png`: Updated to match ARKlight logo
+
 ## 0.1.0 — initial reference build
 
 - `src/arklightClient.ts`: JSON-over-stdio client for `arklight search --serve`
